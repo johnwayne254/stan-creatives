@@ -103,12 +103,12 @@ function App() {
   const submitCheckout=async e=>{e.preventDefault();try{const {data,error}=await supabase.rpc('create_guest_order',{payload:{customer_name:checkoutForm.name,email:checkoutForm.email,phone:checkoutForm.phone,delivery_address:checkoutForm.address,delivery_city:checkoutForm.city,delivery_notes:checkoutForm.notes,currency,exchange_rate_kes_per_usd:130,items:cart.map(item=>({name:item.name,quantity:item.qty,size:item.size,colour:item.color,personalisation:item.personalization||{}}))}});if(error)throw error;const order={id:data.order_number,customer:{...checkoutForm},items:cart,subtotal:data.display_total,currency,totalKes:data.total_kes,status:'Awaiting manual payment confirmation'};setCheckoutComplete(order);setCheckoutOpen(false);setCartOpen(false);}catch(err){alert(err.message||'Could not place your order. Please try again.')}};
 
   return <>
-    <div className="announcement">CUSTOM MERCH, MADE PERSONAL. <span>YOUR IDEA STARTS HERE ↗</span></div>
+    <div className="announcement">MADE FOR YOUR EVERYDAY. MADE IN KENYA. <span>DESIGN YOUR OWN ↗</span></div>
     <header className="site-header">
       <button className="mobile-trigger icon-btn" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu"><Menu size={21}/></button>
       <a href={import.meta.env.BASE_URL} className="brand-logo" aria-label="Stan Creatives home"><img src={`${import.meta.env.BASE_URL}stan-creatives-logo.svg`} alt="Stan Creatives" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add("logo-fallback"); e.currentTarget.parentElement.setAttribute("aria-label", "Stan Creatives"); }}/><span className="logo-fallback-text">STAN <b>CREATIVES</b></span></a>
       <nav className={mobileMenu ? 'main-nav open' : 'main-nav'}>
-        <a href="#3d-shop" onClick={() => setMobileMenu(false)}>Shop</a><a href="#custom" onClick={() => setMobileMenu(false)}>Custom Studio</a><a href="#story" onClick={() => setMobileMenu(false)}>About</a>
+        <a href="#3d-shop" onClick={() => setMobileMenu(false)}>Shop</a><a href="#african-edit" onClick={() => setMobileMenu(false)}>Design archive</a><a href="#custom" onClick={() => setMobileMenu(false)}>Custom Studio</a><a href="#story" onClick={() => setMobileMenu(false)}>Our story</a>
       </nav>
       <div className="header-actions">
         <button className="currency-switch" onClick={() => setCurrency(currency === 'KES' ? 'USD' : 'KES')}>{currency} <span>⌄</span></button>
@@ -122,12 +122,12 @@ function App() {
         <div className="stan-hero-copy">
           <p className="eyebrow"><span className="dot"/> STAN CREATIVES STUDIO</p>
           <h1>Wear what<br/><em>you imagine.</em></h1>
-          <p className="stan-hero-intro">Thoughtful everyday pieces, made personal. Find your favourite, choose your details, and let’s make it yours.</p>
+          <p className="stan-hero-intro">Kenyan creativity, everyday streetwear and African-inspired details. Find your piece, choose your finish, and make it yours.</p>
           <div className="stan-hero-actions">
             <a className="button button-dark" href="#3d-shop">EXPLORE THE COLLECTION <ArrowRight size={16}/></a>
             <button className="stan-text-link" onClick={()=>setCustomOpen(true)}>CREATE A CUSTOM DESIGN <ArrowUpRight size={16}/></button>
           </div>
-          <div className="stan-hero-proof"><span><b>16</b> pieces to explore</span><i></i><span>Made personal in our studio</span></div>
+          <div className="stan-hero-proof"><span><b>16</b> pieces to explore</span><i></i><span>Designed with Kenyan style in mind</span></div>
         </div>
         <div className="stan-hero-image">
           <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=88" alt="Contemporary streetwear styling" onError={handleEditorialImageError}/>
@@ -135,7 +135,7 @@ function App() {
         </div>
       </section>
       <nav className="stan-category-shortcuts" aria-label="Shop by category">
-        <span>START WITH A CATEGORY</span>
+        <span>SHOP YOUR STYLE</span>
         <button onClick={()=>{setShowcaseProductId(1);document.getElementById('3d-shop')?.scrollIntoView({behavior:'smooth'})}}>T-SHIRTS <ArrowUpRight size={13}/></button>
         <button onClick={()=>{setShowcaseProductId(2);document.getElementById('3d-shop')?.scrollIntoView({behavior:'smooth'})}}>HOODIES <ArrowUpRight size={13}/></button>
         <button onClick={()=>{setShowcaseProductId(3);document.getElementById('3d-shop')?.scrollIntoView({behavior:'smooth'})}}>ACCESSORIES <ArrowUpRight size={13}/></button>
@@ -143,7 +143,7 @@ function App() {
       </nav>
       <section className="interactive-shop stan-showroom" id="3d-shop">
         <div className="interactive-shop-topline"><p className="eyebrow"><span className="dot"/> STAN CREATIVES / DIGITAL SHOWROOM</p><span>THE COLLECTION &nbsp; / &nbsp; 16 PIECES</span></div>
-        <div className="interactive-shop-heading"><div><p className="interactive-shop-kicker">THE STAN SHOWROOM</p><h2>Wear the <em>brand.</em></h2></div><p>Explore the collection, turn each piece around, choose your colour and size, then add it to your bag. Make it personal in the Custom Studio.</p></div>
+        <div className="interactive-shop-heading"><div><p className="interactive-shop-kicker">THE STAN SHOWROOM · PRICES IN KENYAN SHILLINGS</p><h2>Wear the <em>brand.</em></h2></div><p>Shop in KSh, preview your piece in 3D, choose your colour and size, then add it to your bag. Custom orders are welcome too.</p></div>
         <div className="stan-showroom-layout">
           <aside className="stan-product-list" aria-label="Select a product">
             <div className="stan-list-heading"><span>01 / SELECT A PIECE</span><span>{String(showcaseProduct.id).padStart(2,'0')} OF 16</span></div>
@@ -170,12 +170,46 @@ function App() {
         </div>
       </section>
 
+
+      <section className="african-edit" id="african-edit">
+        <div className="african-edit-heading">
+          <div><p className="eyebrow">THE STAN DESIGN ARCHIVE</p><h2>Rooted here.<br/><em>Worn everywhere.</em></h2></div>
+          <p>African-inspired graphics, bold everyday statements and details drawn from the energy of Kenya. Explore these creative directions or bring us your own idea.</p>
+        </div>
+        <div className="african-edit-grid">
+          <article className="african-design-card design-matatu">
+            <div className="design-art"><span className="design-stamp">NAIROBI / 001</span><div className="design-tee-shape"><b>NAIROBI<br/>AFTER DARK</b><small>CITY NEVER SLEEPS</small></div><span className="design-art-label">TEE CONCEPT</span></div>
+            <div className="design-card-meta"><div><span>01 / T-SHIRT</span><h3>Nairobi After Dark</h3><p>City energy, bold type and street-culture attitude.</p></div><button onClick={()=>{setCustomProduct(products[0]);setCustomColor(products[0].colors[0]);setCustomOpen(true)}}>MAKE THIS YOURS <ArrowUpRight size={15}/></button></div>
+          </article>
+          <article className="african-design-card design-kitenge">
+            <div className="design-art"><span className="design-stamp">EAST AFRICA / 002</span><div className="design-hoodie-shape"><b>ROOTS<br/>RUN DEEP</b><small>MADE OF MANY STORIES</small></div><span className="design-art-label">HOODIE CONCEPT</span></div>
+            <div className="design-card-meta"><div><span>02 / HOODIE</span><h3>Roots Run Deep</h3><p>Layered geometric pattern and a strong heritage-inspired message.</p></div><button onClick={()=>{setCustomProduct(products[1]);setCustomColor(products[1].colors[0]);setCustomOpen(true)}}>MAKE THIS YOURS <ArrowUpRight size={15}/></button></div>
+          </article>
+          <article className="african-design-card design-coast">
+            <div className="design-art"><span className="design-stamp">SWAHILI COAST / 003</span><div className="design-tote-shape"><b>POLE<br/>POLE</b><small>TAKE THE LONG WAY</small></div><span className="design-art-label">TOTE CONCEPT</span></div>
+            <div className="design-card-meta"><div><span>03 / TOTE BAG</span><h3>Pole Pole</h3><p>A coastal-inspired, easy-going everyday carry concept.</p></div><button onClick={()=>{setCustomProduct(products[2]);setCustomColor(products[2].colors[0]);setCustomOpen(true)}}>MAKE THIS YOURS <ArrowUpRight size={15}/></button></div>
+          </article>
+          <article className="african-design-card design-pattern">
+            <div className="design-art"><span className="design-stamp">KENYA / 004</span><div className="design-tee-shape"><b>HAPA<br/>NI HOME</b><small>THIS IS HOME</small></div><span className="design-art-label">TEE CONCEPT</span></div>
+            <div className="design-card-meta"><div><span>04 / T-SHIRT</span><h3>Hapa Ni Home</h3><p>A Kiswahili-first statement for people who carry home with them.</p></div><button onClick={()=>{setCustomProduct(products[3]);setCustomColor(products[3].colors[0]);setCustomOpen(true)}}>MAKE THIS YOURS <ArrowUpRight size={15}/></button></div>
+          </article>
+          <article className="african-design-card design-bead">
+            <div className="design-art"><span className="design-stamp">EAST AFRICA / 005</span><div className="design-hoodie-shape"><b>COLOUR<br/>HAS A VOICE</b><small>WEAR YOUR STORY</small></div><span className="design-art-label">HOODIE CONCEPT</span></div>
+            <div className="design-card-meta"><div><span>05 / HOODIE</span><h3>Colour Has a Voice</h3><p>Bright beadwork-inspired colour rhythm, reimagined for streetwear.</p></div><button onClick={()=>{setCustomProduct(products[10]);setCustomColor(products[10].colors[0]);setCustomOpen(true)}}>MAKE THIS YOURS <ArrowUpRight size={15}/></button></div>
+          </article>
+          <article className="african-design-card design-market">
+            <div className="design-art"><span className="design-stamp">NAIROBI / 006</span><div className="design-tote-shape"><b>TWENDE<br/>KAZI</b><small>GO MAKE IT HAPPEN</small></div><span className="design-art-label">TOTE CONCEPT</span></div>
+            <div className="design-card-meta"><div><span>06 / TOTE BAG</span><h3>Twende Kazi</h3><p>A practical carry-all with a little Nairobi hustle.</p></div><button onClick={()=>{setCustomProduct(products[5]);setCustomColor(products[5].colors[0]);setCustomOpen(true)}}>MAKE THIS YOURS <ArrowUpRight size={15}/></button></div>
+          </article>
+        </div>
+        <p className="african-edit-note">These are original design concepts to show possible creative directions, not a record of completed customer commissions. Ask the studio to customise one or create something from scratch.</p>
+      </section>
       <section className="custom-banner" id="custom"><div className="custom-image"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=85" alt="Custom printed apparel" onError={handleEditorialImageError}/></div><div className="custom-copy"><p className="eyebrow">02 / MAKE IT YOURS</p><h2>Your idea.<br/><em>On a product.</em></h2><p>Choose what you want to customize, send us your artwork or inspiration, and our studio will help turn it into a finished piece.</p><ul><li><Check size={16}/> Artwork or inspiration welcome</li><li><Check size={16}/> Single pieces and small batches</li><li><Check size={16}/> Help from our design team</li></ul><button className="button button-dark" onClick={() => setCustomOpen(true)}>START YOUR DESIGN <ArrowUpRight size={16}/></button></div></section>
 
       <section className="story-section" id="story"><div className="story-mark">SC<span>✳</span></div><div><p className="eyebrow">04 / STAN CREATIVES</p><h2>Not just merch.<br/><em>Make it yours.</em></h2><p>Stan Creatives makes custom-designed clothing and merchandise for people, teams, businesses and creators. Start with one piece, or create a collection.</p><a href="#custom">LET'S MAKE SOMETHING <ArrowUpRight size={15}/></a></div><div className="story-side">CREATIVITY<br/>IS ALWAYS<br/>IN SEASON.</div></section>
 
     </main>
-    <footer className="footer"><a href={import.meta.env.BASE_URL} className="brand-logo footer-brand" aria-label="Stan Creatives home"><img src={`${import.meta.env.BASE_URL}stan-creatives-logo.svg`} alt="Stan Creatives" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add("logo-fallback"); }}/><span className="logo-fallback-text">STAN <b>CREATIVES</b></span></a><p>CUSTOM MERCH. YOUR WAY.</p><div><a href="#shop">SHOP</a><a href="#custom">CUSTOM ORDERS</a><a href="#story">ABOUT</a><a href="mailto:hello@stancreatives.com">CONTACT</a></div><small>© 2026 STAN CREATIVES. MADE WITH INTENTION.</small></footer>
+    <footer className="footer"><a href={import.meta.env.BASE_URL} className="brand-logo footer-brand" aria-label="Stan Creatives home"><img src={`${import.meta.env.BASE_URL}stan-creatives-logo.svg`} alt="Stan Creatives" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add("logo-fallback"); }}/><span className="logo-fallback-text">STAN <b>CREATIVES</b></span></a><p>CUSTOM MERCH. KENYAN CREATIVE ENERGY.</p><div><a href="#shop">SHOP</a><a href="#custom">CUSTOM ORDERS</a><a href="#story">ABOUT</a><a href="mailto:hello@stancreatives.com">CONTACT</a></div><small>© 2026 STAN CREATIVES. MADE WITH INTENTION IN KENYA.</small></footer>
 
     {selected && (
       <div className="overlay" onClick={() => setSelected(null)}>
