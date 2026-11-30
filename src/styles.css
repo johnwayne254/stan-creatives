@@ -399,3 +399,9 @@ body{font-family:'Inter',Arial,sans-serif}
 h1,h2,h3,.main-nav,.button,.eyebrow{font-family:'Montserrat','Inter',Arial,sans-serif}
 .product-meta h3,.category-product-meta h3{font-family:'Inter',Arial,sans-serif;font-weight:650}
 .product-tag,.rail-hero-controls,.rail-hero-bottom>p{font-family:'Inter',Arial,sans-serif}
+
+/* Brand asset safety net: keep the brand visible even if the logo file cannot load. */
+.logo-fallback-text{display:none;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;letter-spacing:.08em;line-height:1.1;color:#171715;text-align:center}
+.logo-fallback-text b{display:block;font-size:9px;letter-spacing:.28em;margin-top:4px}
+.brand-logo.logo-fallback{justify-content:center;overflow:visible}
+.brand-logo.logo-fallback .logo-fallback-text{display:block}
