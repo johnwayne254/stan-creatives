@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Menu, Plus, Search, ShoppingBag, Sparkles, Upload, X } from 'lucide-react';
 import './styles.css';
 import AdminDashboard from './AdminDashboard';
+import Product3DViewer from './Product3DViewer';
 import { supabase } from './lib/supabase';
 
 const products = [
@@ -155,7 +156,7 @@ function App() {
       <div className="overlay" onClick={() => setSelected(null)}>
         <div className="modal product-modal" onClick={(e) => e.stopPropagation()}>
           <button className="close-btn" onClick={() => setSelected(null)}><X /></button>
-          <div className="product-modal-image-wrap"><img className="product-modal-image" src={selected.image} alt={selected.name} onError={handleProductImageError(selected)}/><span className="product-modal-tag">{selected.tag}</span><div className="product-modal-image-caption">STAN CREATIVES / PRODUCT NO. {String(selected.id).padStart(3,'0')}</div></div>
+          <div className="product-modal-image-wrap product-modal-3d-wrap"><Product3DViewer product={selected} colour={selectedColor || selected.color}/><span className="product-modal-tag">{selected.tag}</span><div className="product-modal-image-caption">STAN CREATIVES / PRODUCT NO. {String(selected.id).padStart(3,'0')}</div></div>
           <div className="modal-info product-modal-info">
             <p className="eyebrow">{selected.type.toUpperCase()} / MADE TO PERSONALIZE</p>
             <h2>{selected.name}</h2>
