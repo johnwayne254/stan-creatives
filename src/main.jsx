@@ -95,7 +95,7 @@ function App() {
     <div className="announcement">CUSTOM MERCH, MADE PERSONAL. <span>YOUR IDEA STARTS HERE ↗</span></div>
     <header className="site-header">
       <button className="mobile-trigger icon-btn" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu"><Menu size={21}/></button>
-      <a href="#" className="wordmark">STAN<span>CREATIVES</span></a>
+      <a href="/" className="brand-logo" aria-label="Stan Creatives home"><img src="/stan-creatives-logo.webp" alt="Stan Creatives"/></a>
       <nav className={mobileMenu ? 'main-nav open' : 'main-nav'}>
         <a href="#shop" onClick={() => setMobileMenu(false)}>Shop</a><a href="#drops" onClick={() => setMobileMenu(false)}>New drops</a><a href="#custom" onClick={() => setMobileMenu(false)}>Custom design</a><a href="#story" onClick={() => setMobileMenu(false)}>Our story</a>
       </nav>
@@ -108,7 +108,7 @@ function App() {
     {searchOpen && <div className="search-bar"><Search size={18}/><input autoFocus placeholder="Search designs and products..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/><button onClick={() => {setSearchOpen(false);setSearchTerm('')}}><X size={18}/></button></div>}
     <main>
       <section className="rail-hero">
-        <div className="rail-hero-top"><p className="eyebrow"><span className="dot"/> STAN CREATIVES / CUSTOM MERCH STUDIO</p><div className="rail-hero-heading"><h1>Wear your<br/><em>own story.</em></h1><p>Find a piece. Make it yours.<br/>Custom tees, hoodies, totes and more.</p></div><div className="rail-hero-controls"><span>01 — COLLECTION RAIL</span><span>DRAG TO EXPLORE ↔</span></div></div>
+        <div className="rail-hero-top"><p className="eyebrow"><span className="dot"/> NEW COLLECTION &nbsp; | &nbsp; STAN CREATIVES STUDIO</p><div className="rail-hero-heading"><h1>Pieces that<br/><em>carry your story.</em></h1><p>Explore the collection on the rail.<br/>Choose a piece, make it yours.</p></div><div className="rail-hero-controls"><span>THE STAN COLLECTION RAIL</span><span>DRAG OR SWIPE TO EXPLORE ↔</span></div></div>
         <div className="rail-showcase"><div className="rail-line"></div><div className="product-rail rail-products" ref={railRef}>{filtered.map(p=><article className="product-card rail-card" key={p.id}><div className="hanger"><span></span></div><button className="product-image rail-product-image" onClick={()=>{setSelected(p);setSelectedSize('M');setSelectedColor(p.colors[0]);setProductQty(1);setSizeGuideOpen(false);setPersonalizeOpen(false);setPersonalText('');setPersonalPlacement('Front');setPersonalArtwork(null)}}><img src={p.image} alt={p.name} onError={handleProductImageError(p)}/><span className="product-tag">{p.tag}</span><span className="quick-view">VIEW PIECE <ArrowUpRight size={14}/></span></button><div className="product-meta"><div><h3>{p.name}</h3><p>{p.type}</p></div><strong>{money(p.price,currency)}</strong></div><div className="product-colors">{p.colors.map((color,j)=><i key={j} style={{background:color}}/>)}</div></article>)}</div><button className="rail-arrow left" onClick={()=>scrollRail(-1)} aria-label="Previous pieces"><ChevronLeft/></button><button className="rail-arrow right" onClick={()=>scrollRail(1)} aria-label="Next pieces"><ChevronRight/></button></div>
         <div className="rail-hero-bottom"><button className="button button-dark" onClick={()=>setCustomOpen(true)}>CREATE YOUR OWN <Sparkles size={16}/></button><p>ONE PIECE OR A WHOLE COLLECTION.<br/>YOUR IDEA, OUR STUDIO.</p><div className="rail-pagination"><span>01</span><i></i><span>16</span></div></div>
       </section>
@@ -144,7 +144,7 @@ function App() {
 
       <section className="newsletter"><div><p className="eyebrow">STAY IN THE LOOP</p><h2>Fresh ideas<br/><em>on the way.</em></h2></div><form onSubmit={e => {e.preventDefault();alert('Thanks for your interest! Newsletter signup will be connected before launch.')}}><label htmlFor="email">GET UPDATES FROM THE STUDIO</label><div><input id="email" type="email" required placeholder="Your email address"/><button aria-label="Subscribe"><ArrowUpRight/></button></div><small>By signing up, you agree to receive occasional updates from Stan Creatives.</small></form></section>
     </main>
-    <footer className="footer"><a href="#" className="wordmark">STAN<span>CREATIVES</span></a><p>CUSTOM MERCH. YOUR WAY.</p><div><a href="#shop">SHOP</a><a href="#custom">CUSTOM ORDERS</a><a href="#story">ABOUT</a><a href="mailto:hello@stancreatives.com">CONTACT</a></div><small>© 2026 STAN CREATIVES. MADE WITH INTENTION.</small></footer>
+    <footer className="footer"><a href="/" className="brand-logo footer-brand" aria-label="Stan Creatives home"><img src="/stan-creatives-logo.webp" alt="Stan Creatives"/></a><p>CUSTOM MERCH. YOUR WAY.</p><div><a href="#shop">SHOP</a><a href="#custom">CUSTOM ORDERS</a><a href="#story">ABOUT</a><a href="mailto:hello@stancreatives.com">CONTACT</a></div><small>© 2026 STAN CREATIVES. MADE WITH INTENTION.</small></footer>
 
     {selected && (
       <div className="overlay" onClick={() => setSelected(null)}>
