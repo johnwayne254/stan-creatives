@@ -1,36 +1,27 @@
-# Stan Creatives storefront
+# Stan Creatives
 
-An editorial, responsive merchandise storefront for original designs and custom apparel.
+Editorial merchandise storefront and order-management platform.
 
-## Run locally
+## Stack
+- React + Vite
+- Supabase Auth, PostgreSQL, Storage and Edge Functions
+- KES as operating currency; USD display support
+- M-Pesa and card payment methods (gateway credentials and callbacks required before live transactions)
 
-1. Install Node.js LTS.
+## Local setup
+1. Install Node.js 22+.
 2. Run `npm install`.
-3. Run `npm run dev`.
-4. Open the Vite URL shown in the terminal.
+3. Copy `.env.example` to `.env.local`.
+4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+5. Run `npm run dev`.
 
-## Prototype features
+Only the Supabase publishable key belongs in browser code. Never expose service-role keys, M-Pesa secrets, or card-gateway secrets in Vite variables. Privileged operations must run in Edge Functions.
 
-- Responsive homepage and mobile navigation
-- Category filtering and interactive product rail
-- Product quick view with size and colour selection
-- Cart drawer and quantity controls
-- KES/USD display toggle (USD display is illustrative only)
-- Custom merchandise request form with artwork upload input
-
-## Not yet production-ready
-
-This is a front-end prototype. It does not yet process payments, reserve inventory, calculate live exchange rates or shipping, securely store uploaded artwork, create customer orders, or send newsletter/custom-request emails. Do not accept live orders until these are connected and tested.
+## Database
+The Stan Creatives Supabase project has a dedicated schema for profiles, products, variants, inventory movements, orders, order items, payment records, custom design requests, approvals, shipments, status history and store settings. Row Level Security is enabled. Staff/admin roles are assigned by a trusted administrator; public signup always creates a customer profile.
 
 ## Deployment
+The GitHub Actions workflow builds feature branches and pull requests. Configure the two repository Actions variables above before enabling deployment. Production deployment should be added only after the target hosting environment and custom domain are confirmed.
 
-The included GitHub Actions workflow builds the Vite app and publishes `dist/` to GitHub Pages when enabled in repository settings.
-
-
-## Backend foundation (Appwrite)
-
-The project now uses the Appwrite JavaScript SDK. Configure the public endpoint and project ID through the `VITE_APPWRITE_*` values in `.env.example` (copy to `.env.local` for local development or configure them as GitHub Actions build variables for deployment).
-
-Create a database and collections using the IDs in `.env.example`: `products`, `orders`, `order_items`, `design_requests`, and `payments`. Create an `artwork` storage bucket. Configure collection attributes and permissions before connecting live forms. Use Appwrite Auth for admin login and grant admin-only permissions to management operations. Never put an Appwrite API key in frontend environment variables or browser code; privileged operations must run in a trusted server/Function environment.
-
-The Appwrite client scaffold is in `src/lib/appwrite.js`. The live website is not connected to the Appwrite project until its Project ID and endpoint are configured and the database collections, bucket, and permissions are created.
+## Payment launch checklist
+M-Pesa Daraja credentials, callback URL and production shortcode are required. Card processing requires a selected gateway account and webhook secret. Verify provider callbacks server-side before marking an order paid. Do not fulfil orders based only on a browser redirect.
