@@ -100,7 +100,7 @@ function App() {
     <div className="announcement">CUSTOM MERCH, MADE PERSONAL. <span>YOUR IDEA STARTS HERE ↗</span></div>
     <header className="site-header">
       <button className="mobile-trigger icon-btn" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu"><Menu size={21}/></button>
-      <a href="/" className="brand-logo" aria-label="Stan Creatives home"><img src="/stan-creatives-logo.svg" alt="Stan Creatives"/></a>
+      <a href={import.meta.env.BASE_URL} className="brand-logo" aria-label="Stan Creatives home"><img src={`${import.meta.env.BASE_URL}stan-creatives-logo.svg`} alt="Stan Creatives" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add("logo-fallback"); e.currentTarget.parentElement.setAttribute("aria-label", "Stan Creatives"); }}/><span className="logo-fallback-text">STAN <b>CREATIVES</b></span></a>
       <nav className={mobileMenu ? 'main-nav open' : 'main-nav'}>
         <a href="#shop" onClick={() => setMobileMenu(false)}>Shop</a><a href="#drops" onClick={() => setMobileMenu(false)}>New drops</a><a href="#custom" onClick={() => setMobileMenu(false)}>Custom design</a><a href="#story" onClick={() => setMobileMenu(false)}>Our story</a>
       </nav>
@@ -149,7 +149,7 @@ function App() {
 
       <section className="newsletter"><div><p className="eyebrow">STAY IN THE LOOP</p><h2>Fresh ideas<br/><em>on the way.</em></h2></div><form onSubmit={e => {e.preventDefault();alert('Thanks for your interest! Newsletter signup will be connected before launch.')}}><label htmlFor="email">GET UPDATES FROM THE STUDIO</label><div><input id="email" type="email" required placeholder="Your email address"/><button aria-label="Subscribe"><ArrowUpRight/></button></div><small>By signing up, you agree to receive occasional updates from Stan Creatives.</small></form></section>
     </main>
-    <footer className="footer"><a href="/" className="brand-logo footer-brand" aria-label="Stan Creatives home"><img src="/stan-creatives-logo.svg" alt="Stan Creatives"/></a><p>CUSTOM MERCH. YOUR WAY.</p><div><a href="#shop">SHOP</a><a href="#custom">CUSTOM ORDERS</a><a href="#story">ABOUT</a><a href="mailto:hello@stancreatives.com">CONTACT</a></div><small>© 2026 STAN CREATIVES. MADE WITH INTENTION.</small></footer>
+    <footer className="footer"><a href={import.meta.env.BASE_URL} className="brand-logo footer-brand" aria-label="Stan Creatives home"><img src={`${import.meta.env.BASE_URL}stan-creatives-logo.svg`} alt="Stan Creatives" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.classList.add("logo-fallback"); }}/><span className="logo-fallback-text">STAN <b>CREATIVES</b></span></a><p>CUSTOM MERCH. YOUR WAY.</p><div><a href="#shop">SHOP</a><a href="#custom">CUSTOM ORDERS</a><a href="#story">ABOUT</a><a href="mailto:hello@stancreatives.com">CONTACT</a></div><small>© 2026 STAN CREATIVES. MADE WITH INTENTION.</small></footer>
 
     {selected && (
       <div className="overlay" onClick={() => setSelected(null)}>
