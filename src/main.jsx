@@ -45,6 +45,9 @@ function App() {
   const [selected, setSelected] = useState(null);
   const [showcaseProductId, setShowcaseProductId] = useState(products[0].id);
   const showcaseProduct = products.find(p => p.id === showcaseProductId) || products[0];
+  const [showcaseColor, setShowcaseColor] = useState(products[0].colors[0]);
+  const [showcaseSize, setShowcaseSize] = useState('M');
+  const [showcaseQty, setShowcaseQty] = useState(1);
   const [selectedSize, setSelectedSize] = useState('M');
   const [selectedColor, setSelectedColor] = useState(null);
   const [productQty, setProductQty] = useState(1);
@@ -121,18 +124,32 @@ function App() {
         <div className="rail-hero-bottom"><button className="button button-dark" onClick={()=>setCustomOpen(true)}>CREATE YOUR OWN <Sparkles size={16}/></button><p>ONE PIECE OR A WHOLE COLLECTION.<br/>YOUR IDEA, OUR STUDIO.</p><div className="rail-pagination"><span>01</span><i></i><span>16</span></div></div>
       </section>
       <section className="marquee" aria-label="Brand message"><div>DESIGN IT YOUR WAY <span>✳</span> MAKE IT PERSONAL <span>✳</span> WEAR IT YOUR WAY <span>✳</span> DESIGN IT YOUR WAY <span>✳</span></div></section>
-      <section className="interactive-shop" id="3d-shop">
-        <div className="interactive-shop-topline"><p className="eyebrow"><span className="dot"/> STAN CREATIVES / DIGITAL SHOWROOM</p><span>01 — 16&nbsp;&nbsp; / &nbsp;&nbsp;THE COLLECTION</span></div>
-        <div className="interactive-shop-heading"><div><p className="interactive-shop-kicker">THE INTERACTIVE SHOP</p><h2>Find your fit.<br/><em>Make it yours.</em></h2></div><p>Step inside the Stan showroom. Explore each piece, switch the colour, inspect the details and make your selection without leaving the page.</p></div>
-        <div className="interactive-shop-featurebar"><span><b>360°</b> ROTATE & EXPLORE</span><span><b>01</b> CHOOSE YOUR PIECE</span><span><b>02</b> FIND YOUR COLOUR</span><span><b>03</b> MAKE IT PERSONAL</span></div>
-        <div className="interactive-shop-picker" aria-label="Choose a product">{products.slice(0,8).map(p=><button type="button" key={p.id} className={showcaseProduct.id===p.id?'active':''} onClick={()=>setShowcaseProductId(p.id)}><span>{String(p.id).padStart(2,'0')}</span>{p.name}<i>↗</i></button>)}</div>
-        <div className="interactive-shop-layout">
-          <div className="interactive-shop-visual">
-            <div className="interactive-shop-visual-head"><span>LIVE PRODUCT PREVIEW</span><span><i/> INTERACTIVE</span></div>
-            <div className="interactive-shop-viewer"><Product3DViewer product={showcaseProduct} colour={showcaseProduct.colors[0]}/></div>
-            <div className="interactive-shop-visual-foot"><span>DRAG TO ROTATE</span><span>SCROLL TO ZOOM</span><span>SELECT A VIEW BELOW</span></div>
+      <section className="interactive-shop stan-showroom" id="3d-shop">
+        <div className="interactive-shop-topline"><p className="eyebrow"><span className="dot"/> STAN CREATIVES / DIGITAL SHOWROOM</p><span>THE COLLECTION &nbsp; / &nbsp; 16 PIECES</span></div>
+        <div className="interactive-shop-heading"><div><p className="interactive-shop-kicker">THE STAN SHOWROOM</p><h2>Wear the <em>brand.</em></h2></div><p>Explore the collection, turn each piece around, choose your colour and size, then add it to your bag. Make it personal in the Custom Studio.</p></div>
+        <div className="stan-showroom-layout">
+          <aside className="stan-product-list" aria-label="Select a product">
+            <div className="stan-list-heading"><span>01 / SELECT A PIECE</span><span>{String(showcaseProduct.id).padStart(2,'0')} OF 16</span></div>
+            {products.map(p=><button type="button" key={p.id} className={showcaseProduct.id===p.id?'selected':''} onClick={()=>{setShowcaseProductId(p.id);setShowcaseColor(p.colors[0]);setShowcaseSize('M');setShowcaseQty(1)}}><span className="stan-product-swatch" style={{background:p.colors[0]}}/><span className="stan-product-list-copy"><b>{p.name}</b><small>{p.type} · {money(p.price,currency)}</small></span><ArrowUpRight size={15}/></button>)}
+          </aside>
+          <div className="stan-showroom-stage">
+            <div className="stan-stage-top"><span>LIVE 3D PRODUCT VIEW</span><span><i/> DRAG TO ROTATE</span></div>
+            <div className="interactive-shop-viewer"><Product3DViewer product={showcaseProduct} colour={showcaseColor}/></div>
+            <div className="stan-stage-bottom"><span>FRONT / SIDE / BACK / DETAIL</span><span>SCROLL TO ZOOM</span></div>
           </div>
-          <div className="interactive-shop-details"><div className="interactive-shop-product-index">STAN / {String(showcaseProduct.id).padStart(2,'0')}</div><p className="eyebrow">{showcaseProduct.type.toUpperCase()} &nbsp;·&nbsp; {showcaseProduct.tag}</p><h3>{showcaseProduct.name}</h3><strong>{money(showcaseProduct.price,currency)}</strong><p>{showcaseProduct.desc}</p><div className="interactive-shop-colours"><span>CHOOSE A COLOUR</span><div>{showcaseProduct.colors.map((color,i)=><i key={i} style={{background:color}} title={color}/>)}</div></div><div className="interactive-shop-detail-note"><span>✳</span><p>Want to add your own artwork or message? Personalise this piece in our Custom Studio.</p></div><button className="button button-lime full" onClick={()=>{setSelected(showcaseProduct);setSelectedSize('M');setSelectedColor(showcaseProduct.colors[0]);setProductQty(1);setSizeGuideOpen(false);setPersonalizeOpen(false);setPersonalText('');setPersonalPlacement('Front');setPersonalArtwork(null)}}>CHOOSE SIZE & ADD TO BAG <ArrowUpRight size={16}/></button><button className="interactive-shop-custom" onClick={()=>{setCustomProduct(showcaseProduct);setCustomColor(showcaseProduct.colors[0]);setCustomOpen(true)}}>CUSTOMISE THIS PIECE <Sparkles size={15}/></button><small className="interactive-shop-assurance">MADE PERSONAL IN THE STAN CREATIVES STUDIO</small></div>
+          <aside className="stan-showroom-product">
+            <div className="stan-product-index">STAN CREATIVES &nbsp; / &nbsp; {String(showcaseProduct.id).padStart(3,'0')}</div>
+            <p className="eyebrow">{showcaseProduct.type.toUpperCase()} &nbsp;·&nbsp; {showcaseProduct.tag}</p>
+            <h3>{showcaseProduct.name}</h3>
+            <strong className="stan-product-price">{money(showcaseProduct.price,currency)}</strong>
+            <p className="stan-product-description">{showcaseProduct.desc}</p>
+            <div className="stan-option-block"><div className="stan-option-label"><span>COLOUR</span><b>{showcaseProduct.colors.indexOf(showcaseColor)+1} / {showcaseProduct.colors.length}</b></div><div className="stan-colour-options">{showcaseProduct.colors.map((color,i)=><button type="button" key={color} aria-label={'Choose colour '+(i+1)} title={'Colour '+(i+1)} className={showcaseColor===color?'chosen':''} style={{background:color}} onClick={()=>setShowcaseColor(color)}/>)}</div></div>
+            {showcaseProduct.type!=='Accessories' && <div className="stan-option-block"><div className="stan-option-label"><span>SIZE</span><button type="button" onClick={()=>setSizeGuideOpen(!sizeGuideOpen)}>SIZE GUIDE {sizeGuideOpen?'−':'+'}</button></div><div className="stan-size-options">{['S','M','L','XL','XXL'].map(size=><button type="button" key={size} className={showcaseSize===size?'chosen':''} onClick={()=>setShowcaseSize(size)}>{size}</button>)}</div>{sizeGuideOpen&&<p className="stan-size-note">Approximate chest measurements: S 36–38 in · M 38–40 in · L 40–42 in · XL 42–44 in · XXL 44–46 in. Confirm final garment measurements before production.</p>}</div>}
+            <div className="stan-quantity-row"><span>QUANTITY</span><div><button type="button" aria-label="Decrease quantity" onClick={()=>setShowcaseQty(Math.max(1,showcaseQty-1))}>−</button><b>{showcaseQty}</b><button type="button" aria-label="Increase quantity" onClick={()=>setShowcaseQty(Math.min(20,showcaseQty+1))}>+</button></div></div>
+            <button className="button button-lime full stan-add-button" onClick={()=>{for(let i=0;i<showcaseQty;i++)addToCart(showcaseProduct,{size:showcaseProduct.type==='Accessories'?'OS':showcaseSize,color:showcaseColor})}}>ADD TO BAG — {money(showcaseProduct.price*showcaseQty,currency)} <ShoppingBag size={17}/></button>
+            <button className="interactive-shop-custom" onClick={()=>{setCustomProduct(showcaseProduct);setCustomColor(showcaseColor);setCustomSize(showcaseSize);setCustomOpen(true)}}><Sparkles size={15}/> CUSTOMISE THIS ITEM</button>
+            <p className="stan-showroom-footnote">A preview to help you choose. Final garment and print details are confirmed with your order.</p>
+          </aside>
         </div>
       </section>
 
