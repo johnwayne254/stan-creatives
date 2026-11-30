@@ -539,3 +539,39 @@ h1,h2,h3,.main-nav,.button,.eyebrow{font-family:'Montserrat','Inter',Arial,sans-
 .stan-showroom-footnote{font-size:9px;line-height:1.6;color:#969185;text-align:center;margin:15px 0 0}
 @media(max-width:1050px){.stan-showroom-layout{grid-template-columns:minmax(190px,.65fr) minmax(330px,1.35fr)}.stan-showroom-product{grid-column:1/-1}.stan-showroom-product .stan-product-description{max-width:650px}.stan-showroom-product .stan-add-button,.stan-showroom-product .interactive-shop-custom{max-width:460px}.stan-product-index{margin-bottom:20px}}
 @media(max-width:700px){.stan-showroom .interactive-shop-heading{display:block}.stan-showroom .interactive-shop-heading>p{margin:17px 0 0}.stan-showroom-layout{grid-template-columns:1fr;gap:12px}.stan-product-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:270px;padding:9px;gap:5px}.stan-list-heading{grid-column:1/-1;padding:5px 3px 9px}.stan-product-list>button{min-height:54px;padding:7px 5px;gap:7px}.stan-product-swatch{width:23px;height:29px}.stan-product-list-copy b{font-size:9px}.stan-product-list-copy small{font-size:7px}.stan-product-list>button>svg{display:none}.stan-showroom-stage .interactive-shop-viewer{min-height:360px}.stan-showroom-stage .interactive-shop-viewer .product-3d-shell{min-height:360px;padding:5px 8px 12px}.stan-showroom-stage .interactive-shop-viewer .product-3d-stage{min-height:310px}.stan-stage-top,.stan-stage-bottom{font-size:7px;padding:12px 10px}.stan-showroom-product{padding:22px}.stan-product-index{margin-bottom:22px}}
+
+
+/* 2026 storefront refresh: calmer hierarchy, fewer competing sections */
+.announcement{min-height:28px;padding:8px 5vw;font-size:8px;letter-spacing:.15em}
+.site-header{position:sticky;top:0;z-index:30;min-height:76px;padding:0 clamp(20px,5vw,76px);background:rgba(244,241,235,.94);backdrop-filter:blur(16px);border-bottom:1px solid #dedbd2}
+.main-nav{gap:clamp(20px,3vw,42px)}.main-nav a{font-size:10px;letter-spacing:.08em}
+.header-actions{gap:18px}.brand-logo img{max-height:38px}
+.stan-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.9fr);gap:clamp(36px,7vw,110px);align-items:center;padding:clamp(54px,8vw,112px) clamp(22px,8vw,120px);background:#f4f1eb;min-height:590px}
+.stan-hero-copy{max-width:610px}.stan-hero-copy .eyebrow{margin:0 0 24px;color:#77766d;font:9px 'DM Mono',monospace;letter-spacing:.17em}.stan-hero-copy .dot{display:inline-block;width:7px;height:7px;background:#9cb84d;border-radius:50%;margin-right:9px}
+.stan-hero h1{font-size:clamp(58px,8vw,112px);font-weight:500;letter-spacing:-.085em;line-height:.88;margin:0;color:#191a17}.stan-hero h1 em{font-family:'Playfair Display',serif;font-weight:400;color:#68754a}
+.stan-hero-intro{max-width:410px;margin:27px 0 26px;color:#6e6c64;font-size:14px;line-height:1.9}
+.stan-hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.stan-hero-actions .button{display:inline-flex;align-items:center;gap:13px;text-decoration:none;min-height:50px;padding:0 20px;font-size:9px}
+.stan-text-link{display:inline-flex;align-items:center;gap:8px;padding:12px 0;border:0;border-bottom:1px solid #b8b5aa;background:transparent;color:#292a24;font:9px 'DM Mono',monospace;letter-spacing:.07em;cursor:pointer}
+.stan-hero-proof{display:flex;align-items:center;gap:15px;margin-top:48px;color:#858278;font:8px 'DM Mono',monospace;letter-spacing:.07em}.stan-hero-proof b{color:#33352d;font-size:12px}.stan-hero-proof i{width:4px;height:4px;background:#a6a397;border-radius:50%}
+.stan-hero-image{position:relative;min-height:490px;height:min(58vw,650px);max-height:680px;background:#dedbd2;overflow:hidden}
+.stan-hero-image>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 38%}
+.stan-hero-image-note{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:22px 26px;background:#c9ef68;color:#171715;min-width:180px}
+.stan-hero-image-note span{font:8px 'DM Mono',monospace;letter-spacing:.14em}.stan-hero-image-note b{font-size:18px;line-height:1.05;letter-spacing:-.04em}
+.stan-category-shortcuts{display:flex;align-items:center;gap:clamp(14px,3vw,38px);flex-wrap:wrap;padding:19px clamp(22px,8vw,120px);border-top:1px solid #e1ded5;border-bottom:1px solid #e1ded5;background:#f8f6f0}
+.stan-category-shortcuts>span{margin-right:auto;color:#89867c;font:8px 'DM Mono',monospace;letter-spacing:.13em}
+.stan-category-shortcuts button{display:flex;align-items:center;gap:7px;padding:8px 0;border:0;background:transparent;color:#30312a;font:9px 'DM Mono',monospace;letter-spacing:.06em;cursor:pointer}
+.stan-category-shortcuts button:hover{color:#71863d}
+.stan-showroom{padding:clamp(54px,7vw,92px) clamp(20px,5vw,76px) 86px}
+.stan-showroom .interactive-shop-heading{margin-top:30px;margin-bottom:24px}
+.stan-showroom .interactive-shop-heading h2{font-size:clamp(44px,6vw,72px)}
+.stan-showroom-layout{margin-top:24px;gap:12px}
+.stan-product-list{max-height:650px}
+.stan-showroom-product{box-shadow:none}
+.custom-banner{padding:clamp(54px,8vw,100px) clamp(22px,8vw,120px);gap:clamp(30px,7vw,100px);background:#e9e6dd}
+.custom-copy{max-width:500px}.custom-copy h2{font-size:clamp(48px,6vw,78px);line-height:.94;letter-spacing:-.07em}
+.custom-copy>p:not(.eyebrow){max-width:430px;line-height:1.9;color:#6e6b62}
+.story-section{padding:clamp(60px,9vw,112px) clamp(22px,8vw,120px);background:#f4f1eb}
+.footer{padding:36px clamp(22px,5vw,76px) 24px}
+.search-bar{position:sticky;top:76px;z-index:29}
+@media(max-width:850px){.stan-hero{grid-template-columns:1fr;gap:32px;padding:58px 22px}.stan-hero-image{height:78vw;min-height:360px;max-height:560px}.stan-category-shortcuts{padding:16px 22px;gap:13px 22px}.stan-category-shortcuts>span{width:100%}.stan-showroom{padding:52px 18px 60px}.stan-showroom-layout{grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr)}.stan-showroom-product{grid-column:1/-1}.custom-banner{padding:56px 22px}.story-section{padding:60px 22px}}
+@media(max-width:700px){.site-header{min-height:66px;padding:0 16px}.main-nav{padding:18px 22px}.header-actions{gap:11px}.currency-switch{font-size:8px}.stan-hero h1{font-size:clamp(58px,15vw,82px)}.stan-hero-image{min-height:350px}.stan-hero-proof{margin-top:32px;flex-wrap:wrap}.stan-category-shortcuts{display:grid;grid-template-columns:1fr 1fr}.stan-category-shortcuts>span{grid-column:1/-1}.stan-category-shortcuts button{justify-content:space-between;border-bottom:1px solid #e2dfd6;padding:10px 0}.stan-showroom-layout{grid-template-columns:1fr}.stan-product-list{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));max-height:265px}.stan-showroom-product{grid-column:auto}.stan-showroom-heading{display:block}.custom-banner{grid-template-columns:1fr}.custom-image{min-height:340px}.story-section{grid-template-columns:1fr;gap:24px}.story-side{display:none}.footer>div{flex-wrap:wrap;gap:14px 20px}}
