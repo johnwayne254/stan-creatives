@@ -1,0 +1,3 @@
+import { requireSupabase } from './supabase';
+export async function getStoreProducts(){const {data,error}=await requireSupabase().from('products').select('id,slug,name,category,description,tag,image_url,base_price_kes,is_customisable,product_variants(id,sku,size,colour,price_adjustment_kes,stock_on_hand)').eq('is_active',true).order('name');if(error)throw error;return data;}
+export async function getMyOrders(){const {data,error}=await requireSupabase().from('orders').select('*,order_items(*),payments(status,provider,amount_kes),shipments(*)').order('created_at',{ascending:false});if(error)throw error;return data;}

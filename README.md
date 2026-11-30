@@ -1,36 +1,53 @@
-# Stan Creatives storefront
+# Stan Creatives
 
-An editorial, responsive merchandise storefront for original designs and custom apparel.
+Editorial merchandise storefront and order-management platform.
 
-## Run locally
+## Stack
+- React + Vite
+- Supabase Auth, PostgreSQL, Storage and Edge Functions
+- KES as operating currency; USD display support
+- Manual M-Pesa Till / Paybill verification (no payment gateway integration at this stage)
 
-1. Install Node.js LTS.
+## Local setup
+1. Install Node.js 22+.
 2. Run `npm install`.
-3. Run `npm run dev`.
-4. Open the Vite URL shown in the terminal.
+3. Copy `.env.example` to `.env.local`.
+4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+5. Run `npm run dev`.
 
-## Prototype features
+Only the Supabase publishable key belongs in browser code. Never expose service-role keys or payment secrets in Vite variables.
 
-- Responsive homepage and mobile navigation
-- Category filtering and interactive product rail
-- Product quick view with size and colour selection
-- Cart drawer and quantity controls
-- KES/USD display toggle (USD display is illustrative only)
-- Custom merchandise request form with artwork upload input
+## Database
+The dedicated Stan Creatives Supabase project contains profiles, products, variants, inventory movements, orders, order items, payment records, custom design requests, approvals, shipments, status history and store settings. Row Level Security is enabled. Public signups default to customer.
 
-## Not yet production-ready
+## Admin access bootstrap
+Primary admin email: **johnotienoodhiambo7@gmail.com**
 
-This is a front-end prototype. It does not yet process payments, reserve inventory, calculate live exchange rates or shipping, securely store uploaded artwork, create customer orders, or send newsletter/custom-request emails. Do not accept live orders until these are connected and tested.
+1. In Supabase Dashboard → Authentication → Users, invite `johnotienoodhi@gmail.com`.
+2. After the invited user accepts and signs in once, run this SQL in the Stan Creatives SQL Editor:
+   ```sql
+   update public.profiles
+   set role = 'admin'
+   where id = (
+     select id from auth.users
+     where email = 'johnotienoodhi@gmail.com'
+   );
+   ```
+3. Open the storefront and select **ADMIN LOGIN**.
+4. Add GitHub Actions repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for CI builds.
 
-## Deployment
+The connected tools do not provide a safe Auth invitation action here, so the invite must be sent from the Supabase Dashboard. Do not share an account password in chat.
 
-The included GitHub Actions workflow builds the Vite app and publishes `dist/` to GitHub Pages when enabled in repository settings.
+## Manual M-Pesa workflow
+Checkout records each order as awaiting manual payment verification. The business shares verified Till or Paybill details with the customer. Staff checks the merchant statement, then uses **CONFIRM TILL / PAYBILL PAYMENT** in the dashboard. This records a manually verified payment and confirms the order. Never confirm payment based only on a screenshot or browser message.
 
+The payment settings currently contain a **TEST PLACEHOLDER** only. No real Till/Paybill number is configured or displayed. Replace the placeholder with the verified business details before accepting live payments. Do not use a random live shortcode.
 
-## Backend foundation (Appwrite)
+## Deployment and launch
+The GitHub Actions workflow builds feature branches and pull requests. Production deployment remains separate from the feature branch. Review the pull request, confirm a successful build, complete manual QA, then merge and deploy to the selected hosting environment.
 
-The project now uses the Appwrite JavaScript SDK. Configure the public endpoint and project ID through the `VITE_APPWRITE_*` values in `.env.example` (copy to `.env.local` for local development or configure them as GitHub Actions build variables for deployment).
-
-Create a database and collections using the IDs in `.env.example`: `products`, `orders`, `order_items`, `design_requests`, and `payments`. Create an `artwork` storage bucket. Configure collection attributes and permissions before connecting live forms. Use Appwrite Auth for admin login and grant admin-only permissions to management operations. Never put an Appwrite API key in frontend environment variables or browser code; privileged operations must run in a trusted server/Function environment.
-
-The Appwrite client scaffold is in `src/lib/appwrite.js`. The live website is not connected to the Appwrite project until its Project ID and endpoint are configured and the database collections, bucket, and permissions are created.
+## Current operational notes
+- Guest checkout and custom design request submission use database RPC functions with server-calculated product prices.
+- Custom artwork is stored in a private Storage bucket with a 10 MB upload limit and allowed image/PDF formats.
+- The admin dashboard requires the invited Auth user to be promoted to the admin role using the SQL above.
+- KES is the operating currency; USD display is approximate and currently uses a 130 KES/USD reference rate.
