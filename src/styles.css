@@ -479,3 +479,13 @@ h1,h2,h3,.main-nav,.button,.eyebrow{font-family:'Montserrat','Inter',Arial,sans-
 .interactive-shop-custom:hover{background:#e3dfd4}.interactive-shop-assurance{font:7px 'DM Mono',monospace;color:#969185;letter-spacing:.12em;margin-top:18px;text-align:center;width:100%}
 @media(max-width:760px){.interactive-shop{padding:48px 18px 58px}.interactive-shop-topline{font-size:7px}.interactive-shop-heading{display:block;margin:28px 0 20px}.interactive-shop-heading h2{font-size:clamp(48px,13vw,70px)}.interactive-shop-heading>p{margin:18px 0 0}.interactive-shop-featurebar{gap:14px 22px}.interactive-shop-layout{grid-template-columns:1fr}.interactive-shop-visual{min-height:360px}.interactive-shop-viewer{min-height:350px}.interactive-shop-viewer .product-3d-shell{min-height:350px;padding:5px 8px 8px}.interactive-shop-viewer .product-3d-stage{min-height:315px}.interactive-shop-visual-foot{font-size:7px;padding:12px}.interactive-shop-product-index{margin-bottom:26px}.interactive-shop-details{min-height:380px}.interactive-shop-colours{margin-top:16px}}
 .interactive-shop-heading{display:block}.interactive-shop-heading>p{margin-top:18px}.interactive-shop-layout{grid-template-columns:1fr}.interactive-shop-viewer{min-height:380px}.interactive-shop-viewer .product-3d-shell{min-height:380px;padding:10px 10px 48px}.interactive-shop-viewer .product-3d-stage{min-height:310px}.interactive-shop-details{min-height:300px}}
+
+
+/* Reference-shop lighting treatment: dark gallery with warm and cool studio spill */
+.interactive-shop-visual{background:radial-gradient(ellipse at 50% 38%,rgba(217,162,27,.15),transparent 44%),radial-gradient(ellipse at 82% 25%,rgba(83,119,235,.13),transparent 42%),linear-gradient(145deg,#252525 0%,#171717 58%,#111 100%)}
+.interactive-shop-visual:before{background:radial-gradient(ellipse at 50% 68%,rgba(217,162,27,.13),transparent 54%),linear-gradient(120deg,rgba(255,255,255,.055),transparent 42%)}
+.interactive-shop-viewer{background:radial-gradient(ellipse at 50% 62%,rgba(217,162,27,.12),transparent 52%),linear-gradient(180deg,rgba(255,255,255,.015),transparent)}
+.interactive-shop-viewer .product-3d-fallback{opacity:.08;filter:grayscale(1) contrast(1.15)}
+.interactive-shop-viewer .product-3d-hint{background:rgba(12,12,12,.72);border:1px solid rgba(217,162,27,.24);color:#e9e5d8;backdrop-filter:blur(8px)}
+.product-3d-controls button{border-color:rgba(255,255,255,.24);background:rgba(16,16,16,.45);color:#d7d4ca}
+.product-3d-controls button.active,.product-3d-controls button:hover{background:#c9ef68;border-color:#c9ef68;color:#171715}
