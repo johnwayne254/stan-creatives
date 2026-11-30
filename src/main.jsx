@@ -43,6 +43,8 @@ function App() {
   const [currency, setCurrency] = useState('KES');
   const [activeCategory, setActiveCategory] = useState('All');
   const [selected, setSelected] = useState(null);
+  const [showcaseProductId, setShowcaseProductId] = useState(products[0].id);
+  const showcaseProduct = products.find(p => p.id === showcaseProductId) || products[0];
   const [selectedSize, setSelectedSize] = useState('M');
   const [selectedColor, setSelectedColor] = useState(null);
   const [productQty, setProductQty] = useState(1);
@@ -119,6 +121,14 @@ function App() {
         <div className="rail-hero-bottom"><button className="button button-dark" onClick={()=>setCustomOpen(true)}>CREATE YOUR OWN <Sparkles size={16}/></button><p>ONE PIECE OR A WHOLE COLLECTION.<br/>YOUR IDEA, OUR STUDIO.</p><div className="rail-pagination"><span>01</span><i></i><span>16</span></div></div>
       </section>
       <section className="marquee" aria-label="Brand message"><div>DESIGN IT YOUR WAY <span>✳</span> MAKE IT PERSONAL <span>✳</span> WEAR IT YOUR WAY <span>✳</span> DESIGN IT YOUR WAY <span>✳</span></div></section>
+      <section className="interactive-shop" id="3d-shop">
+        <div className="interactive-shop-heading"><div><p className="eyebrow"><span className="dot"/> THE INTERACTIVE SHOP</p><h2>See it from<br/><em>every angle.</em></h2></div><p>Choose a piece and explore its shape in 3D. Rotate it, zoom in and check the details before adding it to your bag.</p></div>
+        <div className="interactive-shop-picker" aria-label="Choose a product">{products.slice(0,8).map(p=><button type="button" key={p.id} className={showcaseProduct.id===p.id?'active':''} onClick={()=>setShowcaseProductId(p.id)}>{p.name}</button>)}</div>
+        <div className="interactive-shop-layout">
+          <div className="interactive-shop-viewer"><Product3DViewer product={showcaseProduct} colour={showcaseProduct.colors[0]}/></div>
+          <div className="interactive-shop-details"><p className="eyebrow">{showcaseProduct.type.toUpperCase()} / {showcaseProduct.tag}</p><h3>{showcaseProduct.name}</h3><strong>{money(showcaseProduct.price,currency)}</strong><p>{showcaseProduct.desc}</p><div className="interactive-shop-colours"><span>AVAILABLE COLOURS</span><div>{showcaseProduct.colors.map((color,i)=><i key={i} style={{background:color}} title={color}/>)}</div></div><button className="button button-dark full" onClick={()=>{setSelected(showcaseProduct);setSelectedSize('M');setSelectedColor(showcaseProduct.colors[0]);setProductQty(1);setSizeGuideOpen(false);setPersonalizeOpen(false);setPersonalText('');setPersonalPlacement('Front');setPersonalArtwork(null)}}>CHOOSE SIZE & ADD TO BAG <ArrowUpRight size={16}/></button></div>
+        </div>
+      </section>
 
       <section className="product-category-rails" id="shop">
         <div className="category-rail-section">
