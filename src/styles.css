@@ -615,3 +615,46 @@ h1,h2,h3,.main-nav,.button,.eyebrow{font-family:'Montserrat','Inter',Arial,sans-
 .african-edit-note{margin:20px 0 0;color:#888478;font-size:9px;line-height:1.7}
 @media(max-width:950px){.african-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.african-edit-heading{display:block}.african-edit-heading>p{margin-top:18px}}
 @media(max-width:600px){.african-edit{padding:54px 17px}.african-edit-grid{grid-template-columns:1fr;gap:14px}.design-art{height:300px}.design-card-meta{padding:15px}.design-card-meta h3{font-size:16px}.design-card-meta button{font-size:7px}}
+
+
+/* Photo-led Kenyan storefront refinement */
+.stan-hero{grid-template-columns:minmax(0,.92fr) minmax(390px,1.08fr);gap:clamp(30px,5vw,76px);padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px);min-height:650px}
+.stan-hero-image{min-height:540px;height:min(62vw,720px);background:#c9c3b6}
+.stan-hero-image>img{object-position:center 32%;filter:saturate(.82)}
+.stan-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(16,19,15,.22))}
+.stan-hero-image-note{z-index:1}
+.african-edit{background:#f4f1eb}
+.african-edit-heading{margin-bottom:42px}
+.african-edit-heading h2{font-size:clamp(48px,6.4vw,84px)}
+.african-edit-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.african-design-card{background:#faf9f5;border:1px solid #e2ded4;transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
+.african-design-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #17171512}
+.design-photo{height:clamp(280px,31vw,420px);display:block;position:relative;overflow:hidden;background:#e2ded4}
+.design-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}
+.african-design-card:hover .design-photo img{transform:scale(1.045)}
+.design-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(16,18,15,.35))}
+.design-photo span{position:absolute;z-index:1;left:16px;top:16px;padding:9px 11px;background:#f4f1eb;color:#292a24;font:8px 'DM Mono',monospace;letter-spacing:.12em}
+.design-card-meta{min-height:140px;padding:20px;align-items:center}
+.design-card-meta h3{font-size:clamp(17px,1.5vw,21px)}
+.design-card-meta p{max-width:240px;font-size:11px}
+.design-card-meta button{font-size:8px;white-space:nowrap}
+.african-edit-note{margin-top:24px;font-size:10px;color:#77746b}
+.story-section{position:relative;display:grid;grid-template-columns:minmax(160px,.65fr) minmax(0,1.4fr) minmax(130px,.55fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:500px;padding:clamp(70px,9vw,125px) clamp(22px,7vw,105px);overflow:hidden;background:#20271f;color:#f6f3ec}
+.story-section:before{content:"";position:absolute;inset:0 auto 0 0;width:38%;background:radial-gradient(ellipse at 20% 50%,rgba(201,239,104,.11),transparent 65%);pointer-events:none}
+.story-mark{position:relative;font-size:clamp(88px,12vw,170px);font-weight:700;letter-spacing:-.12em;line-height:.8;color:#f6f3ec}
+.story-mark span{display:inline-block;vertical-align:top;margin:0 0 0 8px;color:#c9ef68;font-size:.3em;letter-spacing:0}
+.story-main{position:relative;max-width:660px}
+.story-main .eyebrow{font:9px 'DM Mono',monospace;letter-spacing:.18em;color:#c9ef68;margin:0 0 26px}
+.story-main h2{font-size:clamp(52px,7vw,96px);font-weight:500;line-height:.9;letter-spacing:-.085em;margin:0 0 28px;color:#fff}
+.story-main h2 em{font-family:'Playfair Display',serif;font-weight:400;color:#d2d9bd}
+.story-main>p:not(.eyebrow){max-width:470px;color:#c1c4b8;font-size:14px;line-height:1.9;margin:0 0 30px}
+.story-main>a{display:inline-flex;align-items:center;gap:12px;padding:0 0 10px;border-bottom:1px solid #c9ef68;color:#fff;text-decoration:none;font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.story-main>a:hover{color:#c9ef68}
+.story-side{position:relative;justify-self:end;color:#c9ef68;font:10px/1.9 'DM Mono',monospace;letter-spacing:.17em;text-align:left}
+.story-side span{color:#fff}
+.story-side small{display:block;margin-top:28px;color:#aeb3a2;font-size:7px;letter-spacing:.12em;line-height:1.8}
+.footer{background:#171a16;color:#f4f1eb}
+.footer p,.footer small{color:#aaa99e}
+.footer a{color:#f4f1eb}
+@media(max-width:950px){.stan-hero{grid-template-columns:1fr;gap:32px}.stan-hero-image{height:75vw;min-height:420px;max-height:650px}.african-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-section{grid-template-columns:140px minmax(0,1fr);gap:35px}.story-side{grid-column:2;justify-self:start}}
+@media(max-width:620px){.stan-hero{padding:54px 18px}.stan-hero-image{height:112vw;min-height:360px}.african-edit{padding:58px 16px}.african-edit-heading{margin-bottom:28px}.african-edit-grid{grid-template-columns:1fr;gap:16px}.design-photo{height:105vw;max-height:430px}.design-card-meta{min-height:unset;padding:16px;gap:10px}.design-card-meta p{max-width:200px}.story-section{grid-template-columns:1fr;gap:28px;padding:66px 22px;min-height:unset}.story-mark{font-size:100px}.story-main h2{font-size:clamp(52px,14vw,76px)}.story-side{grid-column:auto;justify-self:start;margin-left:4px}.footer{padding:32px 20px 22px}}
